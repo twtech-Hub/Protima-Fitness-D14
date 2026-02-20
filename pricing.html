@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privileges | PROTIMA Elite Wellness</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['"Playfair Display"', 'serif'],
+                        body: ['"Montserrat"', 'sans-serif'],
+                    },
+                    colors: {
+                        protima: {
+                            emerald: '#064E3B', 
+                            gold: '#C5A059',    
+                            alabaster: '#F3F4F6', 
+                            charcoal: '#1A1A1A',  
+                        }
+                    },
+                    boxShadow: { 'premium': '0 20px 50px -10px rgba(6, 78, 59, 0.15)' }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #F3F4F6; color: #1A1A1A; font-family: 'Montserrat', sans-serif; overflow-x: hidden; }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #064E3B; }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 1s ease-out; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        .luxury-input {
+            width: 100%; border: none; border-bottom: 2px solid #E5E7EB;
+            background: transparent; padding: 1rem 0; outline: none; transition: 0.3s;
+        }
+        .luxury-input:focus { border-color: #C5A059; }
+
+        #custom-cursor {
+            width: 20px; height: 20px; border: 1px solid #C5A059; border-radius: 50%;
+            position: fixed; pointer-events: none; z-index: 9999;
+            transition: transform 0.1s ease; mix-blend-mode: difference;
+        }
+        
+        /* Matrix Table Custom Styles */
+        .matrix-row:hover { background-color: #F9FAFB; }
+        .check-gold { color: #C5A059; font-size: 1.2rem; }
+        
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="selection:bg-protima-gold selection:text-white">
+
+    <div id="custom-cursor" class="hidden lg:block"></div>
+
+    <aside class="fixed left-0 top-0 h-full w-20 bg-protima-emerald z-[60] hidden lg:flex flex-col items-center py-10 justify-between shadow-2xl">
+        <a href="index.html" class="w-12 h-12 bg-protima-gold rounded-full flex items-center justify-center text-protima-emerald text-xl shadow-lg">
+            <i class="fa-solid fa-p"></i>
+        </a>
+        <div class="flex flex-col gap-8 text-white/50">
+            <a href="index.html" class="dock-item relative group hover:text-white transition-all"><i class="fa-solid fa-house-chimney-window text-xl"></i></a>
+            <a href="about.html" class="dock-item relative group hover:text-protima-gold transition-all"><i class="fa-solid fa-shield-heart text-xl"></i></a>
+            <a href="programs.html" class="dock-item relative group hover:text-protima-gold transition-all"><i class="fa-solid fa-compass text-xl"></i></a>
+            <a href="trainers.html" class="dock-item relative group hover:text-protima-gold transition-all"><i class="fa-solid fa-user-tie text-xl"></i></a>
+            <a href="schedule.html" class="dock-item relative group hover:text-protima-gold transition-all"><i class="fa-regular fa-clock text-xl"></i></a>
+            <a href="pricing.html" class="dock-item relative group text-white">
+                <i class="fa-solid fa-crown text-xl"></i>
+                <span class="absolute left-12 top-0 bg-protima-emerald px-4 py-1 rounded text-xs tracking-widest uppercase whitespace-nowrap">Privileges</span>
+            </a>
+        </div>
+        <a href="contact.html" class="text-protima-gold hover:scale-110 transition-transform"><i class="fa-solid fa-comment-dots text-2xl"></i></a>
+    </aside>
+
+    <nav class="lg:hidden fixed bottom-0 left-0 w-full bg-protima-emerald text-white flex justify-around items-center py-4 z-50 border-t border-white/10">
+        <a href="index.html" class="flex flex-col items-center gap-1 opacity-50"><i class="fa-solid fa-house-chimney text-lg"></i><span class="text-[10px] uppercase font-bold">Home</span></a>
+        <a href="pricing.html" class="flex flex-col items-center gap-1 text-protima-gold"><i class="fa-solid fa-crown text-lg"></i><span class="text-[10px] uppercase font-bold">Fees</span></a>
+        <button id="mobile-menu-trigger" class="flex flex-col items-center gap-1 opacity-50"><i class="fa-solid fa-bars-staggered text-lg"></i><span class="text-[10px] uppercase font-bold">Menu</span></button>
+    </nav>
+
+    <div id="mobile-overlay" class="fixed inset-0 bg-protima-emerald z-[70] translate-y-full transition-transform duration-500 p-8 flex flex-col">
+        <div class="flex justify-between items-center mb-16">
+            <span class="font-serif text-2xl text-protima-gold italic">Protima</span>
+            <button id="close-mobile" class="text-white text-3xl"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="flex flex-col gap-8 font-serif text-4xl text-white/50">
+            <a href="index.html">Home</a>
+            <a href="about.html">Legacy</a>
+            <a href="programs.html">Disciplines</a>
+            <a href="trainers.html">Curators</a>
+            <a href="schedule.html">Rhythm</a>
+            <a href="pricing.html" class="text-white">Privileges</a>
+            <a href="tools.html">Health Lab</a>
+            <a href="contact.html" class="text-protima-gold">Join the Club</a>
+        </div>
+    </div>
+
+    <main class="lg:ml-20">
+        
+        <section class="min-h-[80vh] w-full flex flex-col lg:flex-row border-b border-gray-200 bg-white">
+            <div class="lg:w-1/2 flex flex-col justify-center p-8 lg:p-24 order-2 lg:order-1">
+                <div class="reveal">
+                    <span class="text-protima-gold text-[10px] font-bold uppercase tracking-[0.4em] block mb-6">Access & Investment</span>
+                    <h1 class="font-serif text-5xl lg:text-7xl text-protima-emerald leading-tight mb-8">
+                        The Tiers of <br><i class="italic font-normal text-protima-gold">Excellence.</i>
+                    </h1>
+                    <p class="text-gray-500 text-lg leading-relaxed max-w-md">
+                        We offer uncompromising clarity in our tariffs. Membership at Protima is a commitment to your physiological future and cultural dignity.
+                    </p>
+                </div>
+            </div>
+            <div class="lg:w-1/2 h-[40vh] lg:h-auto overflow-hidden relative order-1 lg:order-2 bg-protima-alabaster flex items-center justify-center">
+                <i class="fa-solid fa-gem text-[15rem] text-protima-emerald/5 -rotate-12"></i>
+            </div>
+        </section>
+
+        <section class="py-24 px-8 lg:px-24 bg-white border-b border-gray-100">
+            <div class="max-w-4xl mx-auto text-center reveal">
+                <h2 class="font-serif text-3xl md:text-4xl text-protima-emerald mb-6 italic">Transparent Valuation.</h2>
+                <p class="text-gray-500 font-medium leading-relaxed">
+                    Unlike standard fitness centers in Dhaka, we do not charge arbitrary "joining fees" or admission tariffs. Your investment goes purely into the curation of your space, the purification of your air, and the expertise of your curators.
+                </p>
+            </div>
+        </section>
+
+        <section class="py-32 px-8 lg:px-24 bg-protima-alabaster">
+            <div class="max-w-7xl mx-auto grid lg:grid-cols-3 gap-12">
+                
+                <div class="bg-white p-12 rounded-[2.5rem] shadow-sm border border-gray-100 flex flex-col reveal" style="transition-delay: 0.1s">
+                    <div class="mb-10">
+                        <span class="text-protima-gold text-[10px] font-bold uppercase tracking-widest block mb-4">Level I</span>
+                        <h3 class="font-serif text-3xl text-protima-emerald mb-4 italic">The Foundation</h3>
+                        <p class="text-xs text-gray-400 font-medium leading-relaxed">Access to the sanctuary floor for independent, focused practice.</p>
+                    </div>
+                    <div class="mb-10 pb-10 border-b border-gray-100">
+                        <p class="font-serif text-5xl text-protima-emerald">৳7,500 <span class="text-sm font-body uppercase tracking-tighter text-gray-300">/mo</span></p>
+                    </div>
+                    <ul class="space-y-4 flex-grow mb-12 text-sm text-gray-500 font-medium">
+                        <li><i class="fa-solid fa-check text-protima-gold mr-3"></i> Gulshan or Banani Floor Access</li>
+                        <li><i class="fa-solid fa-check text-protima-gold mr-3"></i> H13 Purified Air Infrastructure</li>
+                        <li><i class="fa-solid fa-check text-protima-gold mr-3"></i> Executive Locker Privileges</li>
+                        <li class="opacity-30"><i class="fa-solid fa-xmark mr-3"></i> Guided Movement Disciplines</li>
+                    </ul>
+                    <a href="#initiate-form" class="w-full text-center border border-protima-emerald py-4 rounded-xl text-[10px] font-bold uppercase tracking-widest text-protima-emerald hover:bg-protima-emerald hover:text-white transition-all">Begin Foundation</a>
+                </div>
+
+                <div class="bg-protima-emerald p-12 rounded-[3rem] shadow-premium flex flex-col transform lg:-translate-y-8 relative overflow-hidden reveal" style="transition-delay: 0.2s">
+                    <div class="absolute top-0 right-0 bg-protima-gold px-6 py-2 text-[10px] font-black uppercase text-protima-emerald rounded-bl-2xl">Preferred</div>
+                    <div class="mb-10">
+                        <span class="text-protima-gold text-[10px] font-bold uppercase tracking-widest block mb-4">Level II</span>
+                        <h3 class="font-serif text-3xl text-white mb-4 italic">The Elite Pulse</h3>
+                        <p class="text-xs text-white/50 font-medium leading-relaxed">Our most sought-after tier. Full syllabus access and roaming rights.</p>
+                    </div>
+                    <div class="mb-10 pb-10 border-b border-white/10">
+                        <p class="font-serif text-5xl text-white">৳11,500 <span class="text-sm font-body uppercase tracking-tighter text-white/30">/mo</span></p>
+                    </div>
+                    <ul class="space-y-4 flex-grow mb-12 text-sm text-white/70 font-medium">
+                        <li><i class="fa-solid fa-circle-check text-protima-gold mr-3"></i> <strong>Unlimited Guided Disciplines</strong></li>
+                        <li><i class="fa-solid fa-circle-check text-protima-gold mr-3"></i> Dual Sanctuary Roaming</li>
+                        <li><i class="fa-solid fa-circle-check text-protima-gold mr-3"></i> Stealth Wing Access</li>
+                        <li><i class="fa-solid fa-circle-check text-protima-gold mr-3"></i> Monthly Bio-Metric Analysis</li>
+                    </ul>
+                    <a href="#initiate-form" class="w-full text-center bg-protima-gold py-4 rounded-xl text-[10px] font-bold uppercase tracking-widest text-protima-emerald hover:bg-white transition-all shadow-xl">Select Elite Pulse</a>
+                </div>
+
+                <div class="bg-white p-12 rounded-[2.5rem] shadow-sm border border-gray-100 flex flex-col reveal" style="transition-delay: 0.3s">
+                    <div class="mb-10">
+                        <span class="text-protima-gold text-[10px] font-bold uppercase tracking-widest block mb-4">Level III</span>
+                        <h3 class="font-serif text-3xl text-protima-emerald mb-4 italic">The Hegemon Grid</h3>
+                        <p class="text-xs text-gray-400 font-medium leading-relaxed">For the ultimate legacy. Total network access and guest privileges.</p>
+                    </div>
+                    <div class="mb-10 pb-10 border-b border-gray-100">
+                        <p class="font-serif text-5xl text-protima-emerald">৳16,000 <span class="text-sm font-body uppercase tracking-tighter text-gray-300">/mo</span></p>
+                    </div>
+                    <ul class="space-y-4 flex-grow mb-12 text-sm text-gray-500 font-medium">
+                        <li><i class="fa-solid fa-check text-protima-gold mr-3"></i> Entire Dhaka Sanctuary Network</li>
+                        <li><i class="fa-solid fa-check text-protima-gold mr-3"></i> 4x Priority Guest Passes</li>
+                        <li><i class="fa-solid fa-check text-protima-gold mr-3"></i> Permanent Locker Assignment</li>
+                        <li><i class="fa-solid fa-check text-protima-gold mr-3"></i> Dedicated Concierge Line</li>
+                    </ul>
+                    <a href="#initiate-form" class="w-full text-center border border-protima-emerald py-4 rounded-xl text-[10px] font-bold uppercase tracking-widest text-protima-emerald hover:bg-protima-emerald hover:text-white transition-all">Request Hegemon</a>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="py-32 px-8 lg:px-24 bg-white border-y border-gray-200">
+            <div class="max-w-5xl mx-auto reveal">
+                <h2 class="font-serif text-4xl lg:text-5xl text-protima-emerald mb-16 italic text-center">The Privilege Ledger.</h2>
+                
+                <div class="overflow-x-auto no-scrollbar">
+                    <table class="w-full text-left font-body text-sm">
+                        <thead>
+                            <tr class="border-b-2 border-gray-100">
+                                <th class="py-8 font-black uppercase tracking-widest text-[10px] text-gray-400">Core Feature</th>
+                                <th class="py-8 font-serif text-lg text-center px-4">Foundation</th>
+                                <th class="py-8 font-serif text-lg text-center px-4 bg-protima-alabaster text-protima-emerald">Elite Pulse</th>
+                                <th class="py-8 font-serif text-lg text-center px-4">Hegemon</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-gray-600 font-medium">
+                            <tr class="matrix-row border-b border-gray-50 transition-colors">
+                                <td class="py-6">H13 HEPA Medical Grade Air</td>
+                                <td class="py-6 text-center"><i class="fa-solid fa-circle check-gold"></i></td>
+                                <td class="py-6 text-center bg-protima-alabaster"><i class="fa-solid fa-circle check-gold"></i></td>
+                                <td class="py-6 text-center"><i class="fa-solid fa-circle check-gold"></i></td>
+                            </tr>
+                            <tr class="matrix-row border-b border-gray-50 transition-colors">
+                                <td class="py-6">Stealth Vanguard Access (Ladies Only)</td>
+                                <td class="py-6 text-center text-[10px] uppercase font-bold text-gray-300">Floor Only</td>
+                                <td class="py-6 text-center bg-protima-alabaster"><i class="fa-solid fa-circle check-gold"></i></td>
+                                <td class="py-6 text-center"><i class="fa-solid fa-circle check-gold"></i></td>
+                            </tr>
+                            <tr class="matrix-row border-b border-gray-50 transition-colors">
+                                <td class="py-6">Unlimited Curated Disciplines</td>
+                                <td class="py-6 text-center text-[10px] uppercase font-bold text-gray-300">No</td>
+                                <td class="py-6 text-center bg-protima-alabaster font-black text-protima-emerald">YES</td>
+                                <td class="py-6 text-center font-black text-protima-emerald">YES</td>
+                            </tr>
+                            <tr class="matrix-row transition-colors">
+                                <td class="py-6">Multi-Sanctuary Roaming</td>
+                                <td class="py-6 text-center text-[10px] uppercase font-bold text-gray-300">Single Hub</td>
+                                <td class="py-6 text-center bg-protima-alabaster text-[10px] uppercase font-bold text-protima-emerald">Dual Hub</td>
+                                <td class="py-6 text-center font-black text-protima-emerald">FULL NETWORK</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-32 px-8 lg:px-24 bg-white">
+            <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 reveal">
+                <div class="border-t-2 border-protima-gold pt-10">
+                    <span class="text-protima-gold text-[10px] font-bold uppercase tracking-[0.4em] block mb-6">Generational Tiers</span>
+                    <h3 class="font-serif text-4xl mb-6 italic leading-tight text-protima-emerald">The Legacy Bond.</h3>
+                    <p class="text-gray-500 leading-loose text-sm mb-8">
+                        We encourage health as an heirloom. When three or more immediate family members register for Elite Pulse or Hegemon cycles, we honor the commitment with a <strong>25% reduction</strong> in the combined household tariff. Preserving your family's vigor is our primary mission.
+                    </p>
+                    <div class="flex gap-10">
+                        <div class="bg-protima-alabaster p-4 rounded-xl border border-gray-100">
+                            <p class="font-serif text-2xl text-protima-emerald">20%</p>
+                            <p class="text-[9px] font-bold uppercase text-gray-400">Elder Respect Grant</p>
+                        </div>
+                        <div class="bg-protima-alabaster p-4 rounded-xl border border-gray-100">
+                            <p class="font-serif text-2xl text-protima-emerald">15%</p>
+                            <p class="text-[9px] font-bold uppercase text-gray-400">Student Cultivation</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-t-2 border-protima-emerald pt-10">
+                    <span class="text-protima-emerald text-[10px] font-bold uppercase tracking-[0.4em] block mb-6">B2B Integration</span>
+                    <h3 class="font-serif text-4xl mb-6 italic leading-tight text-protima-emerald">Corporate Guilds.</h3>
+                    <p class="text-gray-500 leading-loose text-sm mb-8">
+                        Dhaka's highest-performing teams belong to Protima. We provide bespoke wellness contracts for firms in Gulshan and Banani looking to mitigate executive burnout. Includes tax-efficient consolidated billing and private team movement modules.
+                    </p>
+                    <a href="contact.html" class="inline-block px-8 py-3 bg-protima-emerald text-white font-bold uppercase tracking-widest text-[10px] rounded-lg hover:bg-protima-charcoal transition-all">Inquire for Guild Rates</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-32 px-8 lg:px-24 bg-protima-emerald text-white relative overflow-hidden">
+            <div class="absolute right-0 bottom-0 opacity-5 text-[20rem] font-serif italic translate-y-1/2">P</div>
+            <div class="max-w-5xl mx-auto reveal flex flex-col md:flex-row items-center gap-20 relative z-10">
+                <div class="md:w-1/2">
+                    <i class="fa-solid fa-moon text-4xl text-protima-gold mb-8"></i>
+                    <h2 class="font-serif text-4xl lg:text-6xl italic leading-tight mb-8">The Pause <br>Privilege.</h2>
+                    <p class="text-white/60 leading-loose text-lg">
+                        We respect the spiritual and professional rhythm of your life. Whether you are observing the holy month of Ramadan or embarking on an international executive deployment, your membership shouldn't burden you.
+                    </p>
+                </div>
+                <div class="md:w-1/2 bg-white/5 backdrop-blur-md p-10 lg:p-16 border border-white/10 rounded-[3rem]">
+                    <h4 class="font-serif text-2xl text-protima-gold mb-6">Ramadan & Travel Policy</h4>
+                    <p class="text-white/70 text-sm leading-relaxed mb-10">
+                        Elite Pulse and Hegemon members may freeze their billing for up to 45 days per calendar year. This "Pause" preserves your status while allowing you the space to observe or travel without distraction.
+                    </p>
+                    <div class="border-t border-white/10 pt-8 flex items-center gap-4">
+                        <i class="fa-solid fa-mobile-screen-button text-2xl text-protima-gold"></i>
+                        <p class="text-[10px] font-bold uppercase tracking-widest text-white/40">Request via the Protima App</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="initiate-form" class="py-32 px-8 lg:px-24 bg-protima-alabaster relative">
+            <div class="max-w-4xl mx-auto reveal text-center">
+                <h2 class="font-serif text-5xl text-protima-emerald mb-12 italic">Initiate Status.</h2>
+                
+                <form id="enroll-form" class="bg-white p-10 lg:p-20 rounded-[4rem] text-left shadow-premium border border-gray-100">
+                    <div class="grid md:grid-cols-2 gap-10 mb-10">
+                        <div><label class="text-[10px] font-black uppercase text-protima-gold block mb-2">Member Name</label><input type="text" required class="luxury-input" placeholder="Full legal name"></div>
+                        <div><label class="text-[10px] font-black uppercase text-protima-gold block mb-2">Primary Uplink</label><input type="tel" required class="luxury-input" placeholder="Phone Number"></div>
+                    </div>
+                    <div class="mb-12">
+                        <label class="text-[10px] font-black uppercase text-protima-gold block mb-2">Desired Privilege Tier</label>
+                        <select required class="luxury-input cursor-pointer">
+                            <option value="" disabled selected>Select Membership level</option>
+                            <option>Level I: Foundation</option>
+                            <option>Level II: Elite Pulse</option>
+                            <option>Level III: Hegemon Grid</option>
+                            <option>Generational / Family Interest</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full bg-protima-emerald text-white py-6 rounded-xl font-bold uppercase tracking-[0.3em] text-xs hover:bg-protima-charcoal transition-all shadow-xl">
+                        Submit Membership Intent
+                    </button>
+                    <div class="mt-10 bg-protima-alabaster p-6 rounded-2xl flex items-center gap-6">
+                        <i class="fa-solid fa-lock text-protima-gold"></i>
+                        <p class="text-[9px] font-bold uppercase tracking-widest text-gray-400 leading-relaxed">Protima does not extract digital payments here. This logs your intent for a private walkthrough and subsequent invitation.</p>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <footer class="bg-protima-charcoal text-white pt-24 pb-12 px-8 lg:px-24">
+            <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-16 mb-20 border-b border-white/10 pb-20">
+                <div class="md:col-span-1">
+                    <h2 class="font-serif text-3xl italic text-protima-gold mb-6 text-white">Protima</h2>
+                    <p class="text-white/40 text-sm font-medium leading-relaxed mb-8">The definitive wellness club for Dhaka's elite. Preserving legacies through rhythmic movement.</p>
+                </div>
+                <div><h4 class="text-xs font-bold uppercase tracking-widest text-protima-gold mb-8 text-protima-gold">Protocols</h4><ul class="space-y-4 text-sm font-medium text-white/50 uppercase"><li><a href="programs.html">Disciplines</a></li><li><a href="trainers.html">Curators</a></li><li><a href="schedule.html">The Rhythm</a></li><li><a href="pricing.html" class="text-white">Privileges</a></li></ul></div>
+                <div><h4 class="text-xs font-bold uppercase tracking-widest text-protima-gold mb-8 text-protima-gold">Legacy</h4><ul class="space-y-4 text-sm font-medium text-white/50 uppercase"><li>Founders</li><li>Architecture</li><li>Clinical Lab</li><li>Philanthropy</li></ul></div>
+                <div><h4 class="text-xs font-bold uppercase tracking-widest text-protima-gold mb-8 text-protima-gold">Concierge</h4><p class="text-sm font-medium text-white/50 leading-relaxed">+880 1700 000 000<br>Concierge Link 24/7</p></div>
+            </div>
+            <div class="flex justify-between items-center text-[10px] uppercase tracking-[0.2em] text-white/20 font-bold"><p>&copy; 2026 PROTIMA WELLNESS BD.</p><p>Excellence by Design.</p></div>
+        </footer>
+
+    </main>
+
+    <div id="toast" class="fixed top-10 right-6 bg-white border-l-4 border-protima-gold p-4 rounded shadow-premium transform translate-x-[150%] transition-transform duration-500 z-[110] flex items-center gap-4">
+        <i class="fa-solid fa-crown text-protima-emerald"></i>
+        <div><p class="font-bold text-protima-emerald uppercase text-xs">Intent Logged</p><p class="text-[10px] font-bold text-gray-400">Concierge invitation incoming.</p></div>
+    </div>
+
+    <script>
+        const cursor = document.getElementById('custom-cursor');
+        document.addEventListener('mousemove', e => { cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px'; });
+
+        const trigger = document.getElementById('mobile-menu-trigger');
+        const close = document.getElementById('close-mobile');
+        const overlay = document.getElementById('mobile-overlay');
+        trigger.addEventListener('click', () => overlay.classList.remove('translate-y-full'));
+        close.addEventListener('click', () => overlay.classList.add('translate-y-full'));
+
+        const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); }); }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        document.getElementById('enroll-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button');
+            btn.innerHTML = 'PROCESSING INVITATION...';
+            setTimeout(() => {
+                this.reset();
+                btn.innerText = "Submit Membership Intent";
+                const toast = document.getElementById('toast');
+                toast.classList.remove('translate-x-[150%]');
+                setTimeout(() => toast.classList.add('translate-x-[150%]'), 4000);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

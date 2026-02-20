@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curators | PROTIMA Elite Wellness</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['"Playfair Display"', 'serif'],
+                        body: ['"Montserrat"', 'sans-serif'],
+                    },
+                    colors: {
+                        protima: {
+                            emerald: '#064E3B', 
+                            gold: '#C5A059',    
+                            goldHover: '#A68546',
+                            alabaster: '#F3F4F6', 
+                            charcoal: '#1A1A1A',  
+                        }
+                    },
+                    boxShadow: { 'premium': '0 20px 50px -10px rgba(6, 78, 59, 0.15)' }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #F3F4F6; color: #1A1A1A; font-family: 'Montserrat', sans-serif; overflow-x: hidden; }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #064E3B; }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 1s ease-out; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* Curator Card Hover */
+        .curator-card .stats-overlay { opacity: 0; transform: translateY(20px); transition: all 0.5s ease; }
+        .curator-card:hover .stats-overlay { opacity: 1; transform: translateY(0); }
+        .curator-card .img-scale { transition: transform 1.5s cubic-bezier(0.165, 0.84, 0.44, 1); }
+        .curator-card:hover .img-scale { transform: scale(1.1); }
+
+        /* Filter Tabs */
+        .filter-btn { transition: all 0.3s ease; border-bottom: 2px solid transparent; }
+        .filter-btn.active { border-color: #C5A059; color: #C5A059; }
+
+        .luxury-input {
+            width: 100%; border: none; border-bottom: 2px solid #E5E7EB;
+            background: transparent; padding: 1rem 0; outline: none; transition: 0.3s;
+        }
+        .luxury-input:focus { border-color: #C5A059; }
+
+        #custom-cursor {
+            width: 20px; height: 20px; border: 1px solid #C5A059; border-radius: 50%;
+            position: fixed; pointer-events: none; z-index: 9999;
+            transition: transform 0.1s ease; mix-blend-mode: difference;
+        }
+
+        #dossier-modal { opacity: 0; pointer-events: none; transition: 0.4s ease; backdrop-filter: blur(10px); }
+        #dossier-modal.active { opacity: 1; pointer-events: all; }
+        
+        .hide { display: none; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="selection:bg-protima-gold selection:text-white">
+
+    <div id="custom-cursor" class="hidden lg:block"></div>
+
+    <aside class="fixed left-0 top-0 h-full w-20 bg-protima-emerald z-[60] hidden lg:flex flex-col items-center py-10 justify-between shadow-2xl">
+        <a href="index.html" class="w-12 h-12 bg-protima-gold rounded-full flex items-center justify-center text-protima-emerald text-xl shadow-lg">
+            <i class="fa-solid fa-p"></i>
+        </a>
+        <div class="flex flex-col gap-8 text-white/50">
+            <a href="index.html" class="dock-item relative group hover:text-white transition-all"><i class="fa-solid fa-house-chimney-window text-xl"></i></a>
+            <a href="about.html" class="dock-item relative group hover:text-protima-gold transition-all"><i class="fa-solid fa-shield-heart text-xl"></i></a>
+            <a href="programs.html" class="dock-item relative group hover:text-protima-gold transition-all"><i class="fa-solid fa-compass text-xl"></i></a>
+            <a href="trainers.html" class="dock-item relative group text-white">
+                <i class="fa-solid fa-user-tie text-xl"></i>
+                <span class="absolute left-12 top-0 bg-protima-emerald px-4 py-1 rounded text-xs tracking-widest uppercase whitespace-nowrap">Curators</span>
+            </a>
+            <a href="schedule.html" class="dock-item relative group hover:text-protima-gold transition-all"><i class="fa-regular fa-clock text-xl"></i></a>
+            <a href="pricing.html" class="dock-item relative group hover:text-protima-gold transition-all"><i class="fa-solid fa-crown text-xl"></i></a>
+        </div>
+        <a href="contact.html" class="text-protima-gold hover:scale-110 transition-transform"><i class="fa-solid fa-comment-dots text-2xl"></i></a>
+    </aside>
+
+    <nav class="lg:hidden fixed bottom-0 left-0 w-full bg-protima-emerald text-white flex justify-around items-center py-4 z-50 border-t border-white/10">
+        <a href="index.html" class="flex flex-col items-center gap-1 opacity-50"><i class="fa-solid fa-house-chimney text-lg"></i><span class="text-[10px] uppercase font-bold">Home</span></a>
+        <a href="trainers.html" class="flex flex-col items-center gap-1 text-protima-gold"><i class="fa-solid fa-user-tie text-lg"></i><span class="text-[10px] uppercase font-bold">Curators</span></a>
+        <button id="mobile-menu-trigger" class="flex flex-col items-center gap-1 opacity-50"><i class="fa-solid fa-bars-staggered text-lg"></i><span class="text-[10px] uppercase font-bold">Menu</span></button>
+    </nav>
+
+    <div id="mobile-overlay" class="fixed inset-0 bg-protima-emerald z-[70] translate-y-full transition-transform duration-500 p-8 flex flex-col">
+        <div class="flex justify-between items-center mb-16">
+            <span class="font-serif text-2xl text-protima-gold italic">Protima</span>
+            <button id="close-mobile" class="text-white text-3xl"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="flex flex-col gap-8 font-serif text-4xl text-white/50">
+            <a href="index.html">Home</a>
+            <a href="about.html">Legacy</a>
+            <a href="programs.html">Disciplines</a>
+            <a href="trainers.html" class="text-white">Curators</a>
+            <a href="schedule.html">Rhythm</a>
+            <a href="pricing.html">Privileges</a>
+            <a href="contact.html" class="text-protima-gold">Join the Club</a>
+        </div>
+    </div>
+
+    <main class="lg:ml-20">
+        
+        <section class="min-h-[80vh] w-full flex flex-col lg:flex-row border-b border-gray-200 bg-white">
+            <div class="lg:w-1/2 flex flex-col justify-center p-8 lg:p-24 order-2 lg:order-1">
+                <div class="reveal">
+                    <span class="text-protima-gold text-[10px] font-bold uppercase tracking-[0.4em] block mb-6">The Guardians</span>
+                    <h1 class="font-serif text-5xl lg:text-7xl text-protima-emerald leading-tight mb-8">
+                        Masters of <br><i class="italic font-normal text-protima-gold">Human</i> Motion.
+                    </h1>
+                    <p class="text-gray-500 text-lg leading-relaxed max-w-md">
+                        Our curators are not mere instructors. They are clinical architects, hand-picked for their empathy and international accreditation.
+                    </p>
+                </div>
+            </div>
+            <div class="lg:w-1/2 h-[40vh] lg:h-auto overflow-hidden relative order-1 lg:order-2">
+                <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?q=80&w=1200" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-protima-emerald/10"></div>
+            </div>
+        </section>
+
+        <section class="py-20 px-8 lg:px-24 bg-protima-alabaster border-b border-gray-200">
+            <div class="max-w-4xl mx-auto text-center reveal">
+                <h2 class="font-serif text-3xl md:text-4xl text-protima-emerald mb-6 italic">Guidance over Grunt.</h2>
+                <p class="text-gray-500 font-medium leading-relaxed">
+                    At Protima, we reject the loud, aggressive training styles of common gyms. We believe that true strength is built through quiet concentration, scientific precision, and a deep understanding of your personal health history.
+                </p>
+            </div>
+        </section>
+
+        <section class="pt-24 px-8 lg:px-24 bg-white sticky top-0 z-40 bg-white/90 backdrop-blur-md">
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8 border-b border-gray-100 pb-8">
+                <h3 class="font-serif text-3xl text-protima-emerald italic">The Collective:</h3>
+                <div class="flex gap-8 overflow-x-auto no-scrollbar w-full md:w-auto pb-2 md:pb-0 font-body text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400">
+                    <button onclick="filterCurators('all')" class="filter-btn active pb-1 hover:text-protima-emerald whitespace-nowrap">All Curators</button>
+                    <button onclick="filterCurators('clinical')" class="filter-btn pb-1 hover:text-protima-emerald whitespace-nowrap">Clinical Rehab</button>
+                    <button onclick="filterCurators('yoga')" class="filter-btn pb-1 hover:text-protima-emerald whitespace-nowrap">Yoga & Flow</button>
+                    <button onclick="filterCurators('strength')" class="filter-btn pb-1 hover:text-protima-emerald whitespace-nowrap">Structural Strength</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 px-8 lg:px-24 bg-white">
+            <div class="max-w-7xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-16 relative" id="curator-grid">
+                
+                <div class="curator-card group cursor-pointer" data-cat="yoga" onclick="openDossier('Nadia Islam', 'Clinical Yoga Curator', 'Nadia focuses on somatic release and autonomic regulation. She specialized in Banani for 5 years, helping corporate leaders manage burnout.', 'https://images.unsplash.com/photo-1594381898411-846e7d193883?q=80&w=600', 'ERYT-500, Somatic Cert', '12 Years')">
+                    <div class="h-[500px] overflow-hidden rounded-3xl mb-8 relative border border-gray-100 p-1">
+                        <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?q=80&w=600" class="w-full h-full object-cover img-scale grayscale group-hover:grayscale-0">
+                        <div class="stats-overlay absolute inset-x-6 bottom-6 bg-protima-emerald/90 backdrop-blur text-white p-6 rounded-2xl">
+                            <div class="flex justify-between items-center text-[10px] font-bold uppercase tracking-widest text-protima-gold mb-2">
+                                <span>Experience</span>
+                                <span>Specialization</span>
+                            </div>
+                            <div class="flex justify-between items-center font-serif text-lg italic">
+                                <span>12 Years</span>
+                                <span>Mind-Flow</span>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="text-protima-gold text-[10px] font-bold uppercase tracking-widest mb-2 block">Mind & Flow</span>
+                    <h4 class="font-serif text-3xl text-protima-emerald italic">Nadia Islam</h4>
+                    <p class="text-sm text-gray-500 mt-4 border-l-2 border-protima-gold pl-4">Restorative movement and nervous system recalibration.</p>
+                </div>
+
+                <div class="curator-card group cursor-pointer" data-cat="strength" onclick="openDossier('Fahim Rahman', 'Structural Strength Head', 'Fahim is a master of biomechanics. He treats the body as an architectural project, ensuring every joint is protected through perfect form.', 'https://images.unsplash.com/photo-1567013127542-490d757e51fc?q=80&w=600', 'NSCA-CSCS, Biomechanics Lead', '9 Years')">
+                    <div class="h-[500px] overflow-hidden rounded-3xl mb-8 relative border border-gray-100 p-1">
+                        <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?q=80&w=600" class="w-full h-full object-cover img-scale grayscale group-hover:grayscale-0">
+                        <div class="stats-overlay absolute inset-x-6 bottom-6 bg-protima-emerald/90 backdrop-blur text-white p-6 rounded-2xl">
+                            <div class="flex justify-between items-center text-[10px] font-bold uppercase tracking-widest text-protima-gold mb-2">
+                                <span>Experience</span>
+                                <span>Focus</span>
+                            </div>
+                            <div class="flex justify-between items-center font-serif text-lg italic">
+                                <span>9 Years</span>
+                                <span>Structural</span>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="text-protima-gold text-[10px] font-bold uppercase tracking-widest mb-2 block">Strength</span>
+                    <h4 class="font-serif text-3xl text-protima-emerald italic">Fahim Rahman</h4>
+                    <p class="text-sm text-gray-500 mt-4 border-l-2 border-protima-gold pl-4">Advanced resistance training and bone density restoration.</p>
+                </div>
+
+                <div class="curator-card group cursor-pointer" data-cat="clinical" onclick="openDossier('Dr. Anisur M.', 'Rehabilitation & Senior Care', 'A licensed doctor of physical therapy, Dr. Anisur provides the medical bridge for our members recovering from surgery or managing age-related pain.', 'https://images.unsplash.com/photo-1611506109963-0d39e2dc11dc?q=80&w=600', 'DPT, Clinical Mobility Expert', '15 Years')">
+                    <div class="h-[500px] overflow-hidden rounded-3xl mb-8 relative border border-gray-100 p-1">
+                        <img src="https://images.unsplash.com/photo-1611506109963-0d39e2dc11dc?q=80&w=600" class="w-full h-full object-cover img-scale grayscale group-hover:grayscale-0">
+                        <div class="stats-overlay absolute inset-x-6 bottom-6 bg-protima-emerald/90 backdrop-blur text-white p-6 rounded-2xl">
+                            <div class="flex justify-between items-center text-[10px] font-bold uppercase tracking-widest text-protima-gold mb-2">
+                                <span>Experience</span>
+                                <span>Clinical</span>
+                            </div>
+                            <div class="flex justify-between items-center font-serif text-lg italic">
+                                <span>15 Years</span>
+                                <span>Rehabilitation</span>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="text-protima-gold text-[10px] font-bold uppercase tracking-widest mb-2 block">Clinical Rehab</span>
+                    <h4 class="font-serif text-3xl text-protima-emerald italic">Dr. Anisur M.</h4>
+                    <p class="text-sm text-gray-500 mt-4 border-l-2 border-protima-gold pl-4">Geriatric health and post-surgical movement protocols.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <div id="dossier-modal" class="fixed inset-0 z-[100] bg-protima-charcoal/40 flex items-center justify-center p-4">
+            <div class="absolute inset-0" onclick="closeDossier()"></div>
+            <div class="bg-white w-full max-w-5xl rounded-[2.5rem] overflow-hidden relative shadow-2xl flex flex-col md:flex-row border border-protima-gold/20">
+                <button onclick="closeDossier()" class="absolute top-6 right-6 w-12 h-12 flex items-center justify-center bg-protima-alabaster text-protima-emerald rounded-full hover:bg-protima-gold hover:text-white transition-all z-20"><i class="fa-solid fa-xmark"></i></button>
+                <div class="w-full md:w-1/2 h-80 md:h-auto overflow-hidden bg-gray-100"><img id="d-img" src="" class="w-full h-full object-cover object-top"></div>
+                <div class="w-full md:w-1/2 p-10 lg:p-16 flex flex-col justify-center bg-white">
+                    <span id="d-role" class="text-protima-gold text-[10px] font-bold uppercase tracking-widest mb-4 block">Role</span>
+                    <h2 id="d-name" class="font-serif text-4xl lg:text-5xl text-protima-emerald mb-6 italic">Name</h2>
+                    <p id="d-bio" class="text-gray-500 leading-loose text-sm mb-10 border-l-2 border-protima-gold/30 pl-6">Bio content</p>
+                    <div class="grid grid-cols-2 gap-8 mb-10 border-t border-gray-100 pt-8">
+                        <div><p class="text-[10px] font-bold uppercase text-gray-400 mb-1">Certs</p><p id="d-certs" class="font-serif text-sm text-protima-emerald">ISSA, ACE</p></div>
+                        <div><p class="text-[10px] font-bold uppercase text-gray-400 mb-1">Tenure</p><p id="d-exp" class="font-serif text-sm text-protima-emerald">10 Years</p></div>
+                    </div>
+                    <a href="#consult-terminal" onclick="closeDossier()" class="w-full bg-protima-emerald text-white text-center py-5 rounded-xl font-bold uppercase tracking-widest text-xs hover:bg-protima-charcoal transition-all">Request Private Consultation</a>
+                </div>
+            </div>
+        </div>
+
+        <section class="py-32 px-8 lg:px-24 bg-protima-emerald text-white">
+            <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 reveal">
+                <div class="border-t border-white/20 pt-10">
+                    <span class="text-protima-gold text-[10px] font-bold uppercase tracking-[0.4em] block mb-6">The Private Council</span>
+                    <h3 class="font-serif text-4xl mb-6 italic leading-tight">The Female <br>Vanguard.</h3>
+                    <p class="text-white/60 leading-loose text-sm mb-8">
+                        We recognize that absolute privacy is paramount. Our Female Vanguard consists of elite female curators who manage our strictly segregated 'Stealth' hours. Experience world-class clinical guidance in a space that respects your modesty and peace of mind.
+                    </p>
+                </div>
+                <div class="border-t border-white/20 pt-10">
+                    <span class="text-protima-gold text-[10px] font-bold uppercase tracking-[0.4em] block mb-6">Medical Synergy</span>
+                    <h3 class="font-serif text-4xl mb-6 italic leading-tight">The Physiotherapy <br>Integration.</h3>
+                    <p class="text-white/60 leading-loose text-sm mb-8">
+                        At Protima, we bridge the gap between the clinic and the club. Our curators work directly with our in-house physiotherapy lab to ensure that members with pre-existing conditions or injuries have a movement path that is 100% medically sanctioned.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-32 px-8 lg:px-24 bg-white border-b border-gray-200">
+            <div class="max-w-5xl mx-auto text-center reveal">
+                <h2 class="font-serif text-5xl text-protima-emerald mb-8 italic">Find your Guardian.</h2>
+                <p class="text-gray-500 text-lg mb-16 max-w-xl mx-auto">Tell us your primary intent, and our algorithm will suggest the curator most equipped to manage your health legacy.</p>
+                
+                <div class="bg-protima-alabaster p-8 md:p-12 rounded-[3rem] border border-gray-100 flex flex-col md:flex-row gap-10 items-center">
+                    <div class="w-full md:w-1/2 text-left space-y-6">
+                        <button onclick="runMatch('rehab')" class="match-btn w-full p-6 bg-white border border-gray-200 rounded-2xl font-bold text-protima-emerald hover:border-protima-gold transition-all text-left flex justify-between items-center group">
+                            I am recovering from an injury <i class="fa-solid fa-chevron-right text-protima-gold group-hover:translate-x-2 transition-transform"></i>
+                        </button>
+                        <button onclick="runMatch('senior')" class="match-btn w-full p-6 bg-white border border-gray-200 rounded-2xl font-bold text-protima-emerald hover:border-protima-gold transition-all text-left flex justify-between items-center group">
+                            I want to maintain my senior vigor <i class="fa-solid fa-chevron-right text-protima-gold group-hover:translate-x-2 transition-transform"></i>
+                        </button>
+                        <button onclick="runMatch('yoga')" class="match-btn w-full p-6 bg-white border border-gray-200 rounded-2xl font-bold text-protima-emerald hover:border-protima-gold transition-all text-left flex justify-between items-center group">
+                            I need mental clarity & posture work <i class="fa-solid fa-chevron-right text-protima-gold group-hover:translate-x-2 transition-transform"></i>
+                        </button>
+                    </div>
+                    <div class="w-full md:w-1/2 min-h-[300px] flex items-center justify-center border-l border-gray-200 pl-10" id="match-display">
+                        <div class="text-center opacity-30 italic"><i class="fa-solid fa-fingerprint text-5xl mb-4 block"></i> Select an intent to find a match.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="consult-terminal" class="py-32 px-8 lg:px-24 bg-protima-alabaster">
+            <div class="max-w-4xl mx-auto reveal text-center">
+                <h2 class="font-serif text-5xl text-protima-emerald mb-12 italic">Initiate Consultation.</h2>
+                <form id="consult-form" class="bg-white p-10 lg:p-16 rounded-[2.5rem] text-left shadow-premium border border-gray-100">
+                    <div class="grid md:grid-cols-2 gap-10 mb-10">
+                        <div><label class="text-[10px] font-black uppercase text-protima-gold block mb-2">Member Name</label><input type="text" required class="luxury-input" placeholder="Legal Name"></div>
+                        <div><label class="text-[10px] font-black uppercase text-protima-gold block mb-2">Uplink</label><input type="tel" required class="luxury-input" placeholder="Primary Phone"></div>
+                    </div>
+                    <div class="mb-12"><label class="text-[10px] font-black uppercase text-protima-gold block mb-2">Desired Curator (Optional)</label><select class="luxury-input cursor-pointer"><option>No Preference</option><option>Nadia Islam</option><option>Fahim Rahman</option><option>Dr. Anisur M.</option></select></div>
+                    <button type="submit" class="w-full bg-protima-emerald text-white py-6 rounded-xl font-bold uppercase tracking-[0.3em] text-xs hover:bg-protima-charcoal transition-all shadow-xl">Request Curator Assessment</button>
+                </form>
+            </div>
+        </section>
+
+        <footer class="bg-protima-charcoal text-white pt-24 pb-12 px-8 lg:px-24">
+            <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-16 mb-20 border-b border-white/10 pb-20">
+                <div class="md:col-span-1">
+                    <h2 class="font-serif text-3xl italic text-protima-gold mb-6 text-white">Protima</h2>
+                    <p class="text-white/40 text-sm leading-relaxed mb-8">Dhaka's definitive wellness club. Preserving family legacies through movement.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 border border-white/10 flex items-center justify-center rounded-full hover:bg-protima-gold transition-all"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 border border-white/10 flex items-center justify-center rounded-full hover:bg-protima-gold transition-all"><i class="fa-brands fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                <div><h4 class="text-xs font-bold uppercase tracking-widest text-protima-gold mb-8">Navigation</h4><ul class="space-y-4 text-sm font-medium text-white/50 uppercase"><li><a href="index.html">Home</a></li><li><a href="about.html">Legacy</a></li><li><a href="programs.html">Disciplines</a></li><li><a href="pricing.html">Privileges</a></li></ul></div>
+                <div><h4 class="text-xs font-bold uppercase tracking-widest text-protima-gold mb-8">Curators</h4><ul class="space-y-4 text-sm font-medium text-white/50 uppercase"><li>Clinical Rehab</li><li>Structural Iron</li><li>Mind & Flow</li><li>Stealth Vanguard</li></ul></div>
+                <div><h4 class="text-xs font-bold uppercase tracking-widest text-protima-gold mb-8">Connect</h4><address class="not-italic text-sm font-medium text-white/50 space-y-4"><p>+880 1700 000 000</p><p>hello@protima.club</p><p>Gulshan 2, Dhaka</p></address></div>
+            </div>
+            <div class="flex justify-between items-center text-[10px] uppercase tracking-[0.2em] text-white/20 font-bold"><p>&copy; 2026 PROTIMA WELLNESS BD.</p><p>Designed for Legacy.</p></div>
+        </footer>
+
+    </main>
+
+    <div id="toast" class="fixed top-10 right-6 bg-white border-l-4 border-protima-gold p-4 rounded shadow-premium transform translate-x-[150%] transition-transform duration-500 z-[110] flex items-center gap-4">
+        <i class="fa-solid fa-user-check text-protima-emerald"></i>
+        <div><p class="font-bold text-protima-emerald uppercase text-xs">Curator Request Logged</p><p class="text-[10px] font-bold text-gray-400">Assigned mentor will call soon.</p></div>
+    </div>
+
+    <script>
+        const cursor = document.getElementById('custom-cursor');
+        document.addEventListener('mousemove', e => { cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px'; });
+
+        const trigger = document.getElementById('mobile-menu-trigger');
+        const close = document.getElementById('close-mobile');
+        const overlay = document.getElementById('mobile-overlay');
+        trigger.addEventListener('click', () => overlay.classList.remove('translate-y-full'));
+        close.addEventListener('click', () => overlay.classList.add('translate-y-full'));
+
+        const revealElements = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); }); }, { threshold: 0.1 });
+        revealElements.forEach(el => observer.observe(el));
+
+        function filterCurators(cat) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            const cards = document.querySelectorAll('.curator-card');
+            cards.forEach(card => {
+                if(cat === 'all' || card.getAttribute('data-cat') === cat) card.classList.remove('hide');
+                else card.classList.add('hide');
+            });
+        }
+
+        const modal = document.getElementById('dossier-modal');
+        function openDossier(name, role, bio, img, certs, exp) {
+            document.getElementById('d-name').innerText = name;
+            document.getElementById('d-role').innerText = role;
+            document.getElementById('d-bio').innerText = bio;
+            document.getElementById('d-img').src = img;
+            document.getElementById('d-certs').innerText = certs;
+            document.getElementById('d-exp').innerText = exp;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeDossier() { modal.classList.remove('active'); document.body.style.overflow = 'auto'; }
+
+        function runMatch(type) {
+            const display = document.getElementById('match-display');
+            let content = "";
+            if(type === 'rehab') content = `<div class='animate-pulse text-center'><p class='font-serif text-2xl text-protima-emerald mb-4 italic'>Recommended Match:</p><p class='font-bold text-protima-gold text-3xl'>Dr. Anisur M.</p><p class='text-xs text-gray-400 mt-2 uppercase'>Senior Clinical Lead</p></div>`;
+            if(type === 'senior') content = `<div class='animate-pulse text-center'><p class='font-serif text-2xl text-protima-emerald mb-4 italic'>Recommended Match:</p><p class='font-bold text-protima-gold text-3xl'>Dr. Anisur M.</p><p class='text-xs text-gray-400 mt-2 uppercase'>Longevity Specialist</p></div>`;
+            if(type === 'yoga') content = `<div class='animate-pulse text-center'><p class='font-serif text-2xl text-protima-emerald mb-4 italic'>Recommended Match:</p><p class='font-bold text-protima-gold text-3xl'>Nadia Islam</p><p class='text-xs text-gray-400 mt-2 uppercase'>Mind-Flow Head</p></div>`;
+            display.innerHTML = content;
+        }
+
+        document.getElementById('consult-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button');
+            btn.innerHTML = 'DISPATCHING...';
+            setTimeout(() => {
+                this.reset();
+                btn.innerText = "Request Curator Assessment";
+                const toast = document.getElementById('toast');
+                toast.classList.remove('translate-x-[150%]');
+                setTimeout(() => toast.classList.add('translate-x-[150%]'), 4000);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

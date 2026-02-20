@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Rhythm | PROTIMA Elite Wellness</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['"Playfair Display"', 'serif'],
+                        body: ['"Montserrat"', 'sans-serif'],
+                    },
+                    colors: {
+                        protima: {
+                            emerald: '#064E3B', 
+                            gold: '#C5A059',    
+                            goldHover: '#A68546',
+                            alabaster: '#F3F4F6', 
+                            charcoal: '#1A1A1A',  
+                        }
+                    },
+                    boxShadow: { 'premium': '0 20px 50px -10px rgba(6, 78, 59, 0.15)' }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #F3F4F6; color: #1A1A1A; font-family: 'Montserrat', sans-serif; overflow-x: hidden; }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #064E3B; }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 1s ease-out; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* Day Selection Tabs */
+        .day-btn { transition: all 0.3s ease; border-bottom: 2px solid transparent; }
+        .day-btn.active { border-color: #C5A059; color: #C5A059; font-weight: 700; transform: scale(1.1); }
+
+        /* Hub Switcher */
+        .hub-switch { transition: all 0.3s ease; border: 1px solid #E5E7EB; }
+        .hub-switch.active { background: #064E3B; color: white; border-color: #064E3B; box-shadow: 0 10px 20px rgba(6,78,59,0.2); }
+
+        /* Ledger Row Animation */
+        .ledger-row { opacity: 0; transform: translateY(10px); animation: rowFade 0.5s ease forwards; }
+        @keyframes rowFade { to { opacity: 1; transform: translateY(0); } }
+
+        .luxury-input {
+            width: 100%; border: none; border-bottom: 2px solid #E5E7EB;
+            background: transparent; padding: 1rem 0; outline: none; transition: 0.3s;
+        }
+        .luxury-input:focus { border-color: #C5A059; }
+
+        #custom-cursor {
+            width: 20px; height: 20px; border: 1px solid #C5A059; border-radius: 50%;
+            position: fixed; pointer-events: none; z-index: 9999;
+            transition: transform 0.1s ease; mix-blend-mode: difference;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="selection:bg-protima-gold selection:text-white">
+
+    <div id="custom-cursor" class="hidden lg:block"></div>
+
+    <aside class="fixed left-0 top-0 h-full w-20 bg-protima-emerald z-[60] hidden lg:flex flex-col items-center py-10 justify-between shadow-2xl">
+        <a href="index.html" class="w-12 h-12 bg-protima-gold rounded-full flex items-center justify-center text-protima-emerald text-xl shadow-lg">
+            <i class="fa-solid fa-p"></i>
+        </a>
+        <div class="flex flex-col gap-8 text-white/50">
+            <a href="index.html" class="dock-item relative group hover:text-white transition-all"><i class="fa-solid fa-house-chimney-window text-xl"></i></a>
+            <a href="about.html" class="dock-item relative group hover:text-protima-gold transition-all"><i class="fa-solid fa-shield-heart text-xl"></i></a>
+            <a href="programs.html" class="dock-item relative group hover:text-protima-gold transition-all"><i class="fa-solid fa-compass text-xl"></i></a>
+            <a href="trainers.html" class="dock-item relative group hover:text-protima-gold transition-all"><i class="fa-solid fa-user-tie text-xl"></i></a>
+            <a href="schedule.html" class="dock-item relative group text-white">
+                <i class="fa-regular fa-clock text-xl"></i>
+                <span class="absolute left-12 top-0 bg-protima-emerald px-4 py-1 rounded text-xs tracking-widest uppercase whitespace-nowrap">The Rhythm</span>
+            </a>
+            <a href="pricing.html" class="dock-item relative group hover:text-protima-gold transition-all"><i class="fa-solid fa-crown text-xl"></i></a>
+        </div>
+        <a href="contact.html" class="text-protima-gold hover:scale-110 transition-transform"><i class="fa-solid fa-comment-dots text-2xl"></i></a>
+    </aside>
+
+    <nav class="lg:hidden fixed bottom-0 left-0 w-full bg-protima-emerald text-white flex justify-around items-center py-4 z-50 border-t border-white/10">
+        <a href="index.html" class="flex flex-col items-center gap-1 opacity-50"><i class="fa-solid fa-house-chimney text-lg"></i><span class="text-[10px] uppercase font-bold">Home</span></a>
+        <a href="schedule.html" class="flex flex-col items-center gap-1 text-protima-gold"><i class="fa-regular fa-calendar text-lg"></i><span class="text-[10px] uppercase font-bold">Time</span></a>
+        <button id="mobile-menu-trigger" class="flex flex-col items-center gap-1 opacity-50"><i class="fa-solid fa-bars-staggered text-lg"></i><span class="text-[10px] uppercase font-bold">Menu</span></button>
+    </nav>
+
+    <div id="mobile-overlay" class="fixed inset-0 bg-protima-emerald z-[70] translate-y-full transition-transform duration-500 p-8 flex flex-col">
+        <div class="flex justify-between items-center mb-16">
+            <span class="font-serif text-2xl text-protima-gold italic">Protima</span>
+            <button id="close-mobile" class="text-white text-3xl"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="flex flex-col gap-8 font-serif text-4xl text-white/50">
+            <a href="index.html">Home</a>
+            <a href="about.html">Legacy</a>
+            <a href="programs.html">Disciplines</a>
+            <a href="trainers.html">Curators</a>
+            <a href="schedule.html" class="text-white">Rhythm</a>
+            <a href="pricing.html">Privileges</a>
+            <a href="tools.html">Health Lab</a>
+            <a href="contact.html" class="text-protima-gold">Join the Club</a>
+        </div>
+    </div>
+
+    <main class="lg:ml-20">
+        
+        <section class="min-h-[60vh] w-full flex flex-col lg:flex-row border-b border-gray-200 bg-white">
+            <div class="lg:w-1/2 flex flex-col justify-center p-8 lg:p-24 order-2 lg:order-1">
+                <div class="reveal">
+                    <span class="text-protima-gold text-[10px] font-bold uppercase tracking-[0.4em] block mb-6">Alignment & Pace</span>
+                    <h1 class="font-serif text-5xl lg:text-7xl text-protima-emerald leading-tight mb-8">
+                        The Curated <br><i class="italic font-normal text-protima-gold">Ledger.</i>
+                    </h1>
+                    <p class="text-gray-500 text-lg leading-relaxed max-w-md">
+                        Our schedule is not a static grid; it is a living rhythm designed to synchronize with the professional and personal pulse of Dhaka.
+                    </p>
+                </div>
+            </div>
+            <div class="lg:w-1/2 h-[30vh] lg:h-auto overflow-hidden relative order-1 lg:order-2 bg-protima-alabaster flex items-center justify-center">
+                <i class="fa-solid fa-hourglass-start text-[15rem] text-protima-emerald/5 rotate-12"></i>
+            </div>
+        </section>
+
+        <section class="py-12 px-8 lg:px-24 bg-white border-b border-gray-100">
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-center gap-6">
+                <button onclick="setHub('gulshan')" id="btn-gulshan" class="hub-switch active px-8 py-4 rounded-xl font-bold uppercase tracking-widest text-[10px]">Gulshan Elite Hub</button>
+                <button onclick="setHub('banani')" id="btn-banani" class="hub-switch px-8 py-4 rounded-xl font-bold uppercase tracking-widest text-[10px] text-gray-400">Banani Sanctuary</button>
+                <button onclick="setHub('dhanmondi')" id="btn-dhanmondi" class="hub-switch px-8 py-4 rounded-xl font-bold uppercase tracking-widest text-[10px] text-gray-400">Dhanmondi Club</button>
+            </div>
+        </section>
+
+        <section class="py-10 px-8 lg:px-24 bg-protima-alabaster sticky top-0 z-40 border-b border-gray-200">
+            <div class="max-w-4xl mx-auto flex justify-between md:justify-center gap-6 md:gap-16 overflow-x-auto no-scrollbar font-serif text-lg text-gray-400">
+                <button onclick="setDay('Sunday')" id="day-Sunday" class="day-btn pb-2">Sun</button>
+                <button onclick="setDay('Monday')" id="day-Monday" class="day-btn pb-2">Mon</button>
+                <button onclick="setDay('Tuesday')" id="day-Tuesday" class="day-btn pb-2">Tue</button>
+                <button onclick="setDay('Wednesday')" id="day-Wednesday" class="day-btn pb-2">Wed</button>
+                <button onclick="setDay('Thursday')" id="day-Thursday" class="day-btn pb-2">Thu</button>
+                <button onclick="setDay('Friday')" id="day-Friday" class="day-btn pb-2 text-protima-emerald italic">Fri</button>
+                <button onclick="setDay('Saturday')" id="day-Saturday" class="day-btn pb-2">Sat</button>
+            </div>
+        </section>
+
+        <section class="py-24 px-8 lg:px-24 bg-white min-h-[600px]">
+            <div class="max-w-5xl mx-auto">
+                <div class="flex justify-between items-end border-b border-gray-200 pb-4 mb-12">
+                    <h2 class="font-serif text-3xl lg:text-4xl text-protima-emerald italic">Disciplines for <span id="display-day" class="text-protima-gold">Today</span></h2>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-gray-400">Real-time Availability</span>
+                </div>
+
+                <div id="ledger-container" class="space-y-2">
+                    </div>
+            </div>
+        </section>
+
+        <section class="py-32 px-8 lg:px-24 bg-protima-emerald text-white">
+            <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 reveal">
+                <div class="border-l-2 border-protima-gold pl-10">
+                    <h3 class="font-serif text-4xl mb-6 italic">The Friday Stillness.</h3>
+                    <p class="text-white/60 leading-loose text-sm">
+                        In observance of Dhaka’s spiritual and cultural rhythm, all Protima hubs undergo a complete operational pause every Friday from <strong>12:30 PM to 2:00 PM</strong> for Jumu'ah. We reopen immediately after for restorative afternoon flow.
+                    </p>
+                </div>
+                <div class="border-l-2 border-protima-gold pl-10">
+                    <h3 class="font-serif text-4xl mb-6 italic">The Stealth Vanguard.</h3>
+                    <p class="text-white/60 leading-loose text-sm">
+                        Protocols marked with the <span class="text-protima-gold font-bold">SV</span> insignia indicate sessions occurring during dedicated 'Stealth' hours. These are strictly managed by our female curator vanguard to ensure 100% privacy and modesty.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="reserve-form" class="py-32 px-8 lg:px-24 bg-protima-alabaster relative">
+            <div class="max-w-4xl mx-auto reveal text-center">
+                <h2 class="font-serif text-5xl text-protima-emerald mb-12 italic">Claim Your Space.</h2>
+                <form id="ledger-form" class="bg-white p-10 lg:p-20 rounded-[3rem] text-left shadow-premium border border-gray-100">
+                    <div class="grid md:grid-cols-2 gap-10 mb-10">
+                        <div><label class="text-[10px] font-black uppercase text-protima-gold block mb-2">Member Name</label><input type="text" required class="luxury-input" placeholder="Enter name"></div>
+                        <div><label class="text-[10px] font-black uppercase text-protima-gold block mb-2">WhatsApp Uplink</label><input type="tel" required class="luxury-input" placeholder="01X..."></div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-10 mb-12">
+                        <div>
+                            <select required class="luxury-input cursor-pointer">
+                                <option value="" disabled selected>Preferred Session</option>
+                                <option>Hatha Flow (Morning)</option>
+                                <option>Structural Iron (Afternoon)</option>
+                                <option>Kinetic Core (Evening)</option>
+                                <option>Stealth Vanguard Yoga (Ladies)</option>
+                            </select>
+                        </div>
+                        <div><input type="date" required class="luxury-input cursor-pointer"></div>
+                    </div>
+                    <button type="submit" class="w-full bg-protima-emerald text-white py-6 rounded-xl font-bold uppercase tracking-widest text-xs hover:bg-protima-charcoal transition-all">Submit Intent to Reserve</button>
+                </form>
+            </div>
+        </section>
+
+        <footer class="bg-protima-charcoal text-white pt-24 pb-12 px-8 lg:px-24">
+            <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-16 mb-20 border-b border-white/10 pb-20">
+                <div class="md:col-span-1">
+                    <h2 class="font-serif text-3xl italic text-protima-gold mb-6">Protima</h2>
+                    <p class="text-white/40 text-sm leading-relaxed mb-8">Dhaka's definitive wellness club. Preserving legacies through rhythmic movement.</p>
+                </div>
+                <div><h4 class="text-xs font-bold uppercase tracking-widest text-protima-gold mb-8">Pulse</h4><ul class="space-y-4 text-sm font-medium text-white/50 uppercase"><li><a href="programs.html">Syllabus</a></li><li><a href="schedule.html" class="text-white">The Rhythm</a></li><li><a href="trainers.html">Curators</a></li><li><a href="pricing.html">Privileges</a></li></ul></div>
+                <div><h4 class="text-xs font-bold uppercase tracking-widest text-protima-gold mb-8">Concierge</h4><ul class="space-y-4 text-sm font-medium text-white/50 uppercase"><li>Gulshan Elite</li><li>Banani Sanctuary</li><li>Dhanmondi Heritage</li></ul></div>
+                <div><h4 class="text-xs font-bold uppercase tracking-widest text-protima-gold mb-8">Direct</h4><p class="text-sm font-medium text-white/50">+880 1700 000 000<br>Concierge Uplink Open 24/7</p></div>
+            </div>
+            <div class="flex justify-between items-center text-[10px] uppercase tracking-[0.2em] text-white/20 font-bold"><p>&copy; 2026 PROTIMA WELLNESS BD.</p><p>Designed for Legacy.</p></div>
+        </footer>
+
+    </main>
+
+    <div id="toast" class="fixed top-10 right-6 bg-white border-l-4 border-protima-gold p-4 rounded shadow-premium transform translate-x-[150%] transition-transform duration-500 z-[110] flex items-center gap-4">
+        <i class="fa-solid fa-calendar-check text-protima-emerald text-xl"></i>
+        <div><p class="font-bold text-protima-emerald text-xs uppercase tracking-widest">Reservation Dispatched</p><p class="text-[10px] font-bold text-gray-400">Concierge will confirm via SMS.</p></div>
+    </div>
+
+    <script>
+        const cursor = document.getElementById('custom-cursor');
+        document.addEventListener('mousemove', e => { cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px'; });
+
+        const trigger = document.getElementById('mobile-menu-trigger');
+        const close = document.getElementById('close-mobile');
+        const overlay = document.getElementById('mobile-overlay');
+        trigger.addEventListener('click', () => overlay.classList.remove('translate-y-full'));
+        close.addEventListener('click', () => overlay.classList.add('translate-y-full'));
+
+        const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); }); }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // --- RHYTHM DATA --- //
+        const data = [
+            { hub: 'gulshan', day: 'Monday', time: '07:30 AM', title: 'Executive Hatha', mentor: 'Nadia Islam', ladies: false },
+            { hub: 'gulshan', day: 'Monday', time: '05:00 PM', title: 'Kinetic Core', mentor: 'Fahim Rahman', ladies: true },
+            { hub: 'gulshan', day: 'Friday', time: '09:00 AM', title: 'Weekend Alignment', mentor: 'Nadia Islam', ladies: false },
+            { hub: 'gulshan', day: 'Friday', time: '04:30 PM', title: 'Structural Iron', mentor: 'Fahim Rahman', ladies: false },
+            { hub: 'banani', day: 'Monday', time: '08:00 AM', title: 'Posture Lab', mentor: 'Nadia Islam', ladies: false },
+            { hub: 'dhanmondi', day: 'Sunday', time: '09:00 AM', title: 'Legacy Mobility', mentor: 'Dr. Anisur M.', ladies: false }
+        ];
+
+        let activeHub = 'gulshan';
+        let activeDay = 'Friday';
+
+        function setHub(hub) {
+            activeHub = hub;
+            document.querySelectorAll('.hub-switch').forEach(btn => btn.classList.remove('active', 'text-white'));
+            document.getElementById(`btn-${hub}`).classList.add('active', 'text-white');
+            renderLedger();
+        }
+
+        function setDay(day) {
+            activeDay = day;
+            document.querySelectorAll('.day-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`day-${day}`).classList.add('active');
+            document.getElementById('display-day').innerText = day;
+            renderLedger();
+        }
+
+        function renderLedger() {
+            const container = document.getElementById('ledger-container');
+            container.innerHTML = "";
+
+            const filtered = data.filter(item => item.hub === activeHub && item.day === activeDay);
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class='py-20 text-center opacity-30 italic font-serif text-xl border-t border-b border-gray-100'>No curated disciplines scheduled for this sanctuary today.</div>`;
+                return;
+            }
+
+            filtered.forEach((item, index) => {
+                const badge = item.ladies ? `<span class='text-[9px] font-black text-protima-gold border border-protima-gold px-2 py-0.5 rounded ml-4'>SV</span>` : '';
+                const row = `
+                    <div class="ledger-row flex flex-col md:flex-row items-center justify-between border-t border-gray-100 py-8 group hover:bg-protima-alabaster transition-all px-4 rounded-xl" style="animation-delay: ${index * 0.1}s">
+                        <div class="flex items-center gap-10 w-full md:w-auto">
+                            <div class="w-24 shrink-0">
+                                <p class="font-serif text-3xl text-protima-emerald leading-none">${item.time.split(' ')[0]}</p>
+                                <p class="text-[10px] font-bold uppercase tracking-widest text-gray-400 mt-1">${item.time.split(' ')[1]}</p>
+                            </div>
+                            <div>
+                                <h4 class="font-serif text-2xl text-protima-emerald group-hover:text-protima-gold transition-colors flex items-center italic">
+                                    ${item.title} ${badge}
+                                </h4>
+                                <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mt-1">Curator: <span class="text-protima-emerald">${item.mentor}</span></p>
+                            </div>
+                        </div>
+                        <a href="#reserve-form" class="mt-6 md:mt-0 px-8 py-3 border border-protima-emerald text-protima-emerald text-[10px] font-bold uppercase tracking-widest hover:bg-protima-emerald hover:text-white transition-all rounded-lg">Reserve</a>
+                    </div>
+                `;
+                container.innerHTML += row;
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+            const today = days[new Date().getDay()];
+            setDay(today);
+            setHub('gulshan');
+        });
+
+        document.getElementById('ledger-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button');
+            btn.innerHTML = 'DISPATCHING...';
+            setTimeout(() => {
+                this.reset();
+                btn.innerText = "Submit Intent to Reserve";
+                const toast = document.getElementById('toast');
+                toast.classList.remove('translate-x-[150%]');
+                setTimeout(() => toast.classList.add('translate-x-[150%]'), 4000);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Concierge | PROTIMA Elite Wellness</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['"Playfair Display"', 'serif'],
+                        body: ['"Montserrat"', 'sans-serif'],
+                    },
+                    colors: {
+                        protima: {
+                            emerald: '#064E3B', 
+                            gold: '#C5A059',    
+                            alabaster: '#F3F4F6', 
+                            charcoal: '#1A1A1A',  
+                        }
+                    },
+                    boxShadow: { 'premium': '0 20px 50px -10px rgba(6, 78, 59, 0.15)' }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #F3F4F6; color: #1A1A1A; font-family: 'Montserrat', sans-serif; overflow-x: hidden; }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #064E3B; }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 1s ease-out; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        .luxury-input {
+            width: 100%; border: none; border-bottom: 2px solid #E5E7EB;
+            background: transparent; padding: 1rem 0; outline: none; transition: 0.3s;
+            font-weight: 500;
+        }
+        .luxury-input:focus { border-color: #C5A059; }
+
+        #custom-cursor {
+            width: 20px; height: 20px; border: 1px solid #C5A059; border-radius: 50%;
+            position: fixed; pointer-events: none; z-index: 9999;
+            transition: transform 0.1s ease; mix-blend-mode: difference;
+        }
+
+        /* Hub Node Selector */
+        .node-btn { transition: all 0.3s ease; border-bottom: 2px solid transparent; }
+        .node-btn.active { border-color: #C5A059; color: #C5A059; font-weight: 700; }
+        .node-panel { display: none; opacity: 0; transform: translateY(15px); transition: all 0.5s ease; }
+        .node-panel.active { display: block; opacity: 1; transform: translateY(0); }
+
+        /* Accordion */
+        .acc-content { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); }
+        .acc-content.open { max-height: 250px; }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="selection:bg-protima-gold selection:text-white">
+
+    <div id="custom-cursor" class="hidden lg:block"></div>
+
+    <aside class="fixed left-0 top-0 h-full w-20 bg-protima-emerald z-[60] hidden lg:flex flex-col items-center py-10 justify-between shadow-2xl">
+        <a href="index.html" class="w-12 h-12 bg-protima-gold rounded-full flex items-center justify-center text-protima-emerald text-xl shadow-lg">
+            <i class="fa-solid fa-p"></i>
+        </a>
+        <div class="flex flex-col gap-8 text-white/50">
+            <a href="index.html" class="dock-item relative group hover:text-white transition-all"><i class="fa-solid fa-house-chimney-window text-xl"></i></a>
+            <a href="about.html" class="dock-item relative group hover:text-protima-gold transition-all"><i class="fa-solid fa-shield-heart text-xl"></i></a>
+            <a href="programs.html" class="dock-item relative group hover:text-protima-gold transition-all"><i class="fa-solid fa-compass text-xl"></i></a>
+            <a href="trainers.html" class="dock-item relative group hover:text-protima-gold transition-all"><i class="fa-solid fa-user-tie text-xl"></i></a>
+            <a href="schedule.html" class="dock-item relative group hover:text-protima-gold transition-all"><i class="fa-regular fa-clock text-xl"></i></a>
+            <a href="pricing.html" class="dock-item relative group hover:text-protima-gold transition-all"><i class="fa-solid fa-crown text-xl"></i></a>
+            <a href="tools.html" class="dock-item relative group hover:text-protima-gold transition-all"><i class="fa-solid fa-flask-vial text-xl"></i></a>
+        </div>
+        <a href="contact.html" class="text-white hover:scale-110 transition-transform">
+            <i class="fa-solid fa-comment-dots text-2xl"></i>
+        </a>
+    </aside>
+
+    <nav class="lg:hidden fixed bottom-0 left-0 w-full bg-protima-emerald text-white flex justify-around items-center py-4 z-50 border-t border-white/10">
+        <a href="index.html" class="flex flex-col items-center gap-1 opacity-50"><i class="fa-solid fa-house-chimney text-lg"></i><span class="text-[10px] uppercase font-bold">Home</span></a>
+        <a href="contact.html" class="flex flex-col items-center gap-1 text-protima-gold"><i class="fa-solid fa-comment-dots text-lg"></i><span class="text-[10px] uppercase font-bold">Connect</span></a>
+        <button id="mobile-menu-trigger" class="flex flex-col items-center gap-1 opacity-50"><i class="fa-solid fa-bars-staggered text-lg"></i><span class="text-[10px] uppercase font-bold">Menu</span></button>
+    </nav>
+
+    <div id="mobile-overlay" class="fixed inset-0 bg-protima-emerald z-[70] translate-y-full transition-transform duration-500 p-8 flex flex-col">
+        <div class="flex justify-between items-center mb-16">
+            <span class="font-serif text-2xl text-protima-gold italic">Protima</span>
+            <button id="close-mobile" class="text-white text-3xl"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="flex flex-col gap-8 font-serif text-4xl text-white/50">
+            <a href="index.html">Home</a>
+            <a href="about.html">Legacy</a>
+            <a href="programs.html">Disciplines</a>
+            <a href="trainers.html">Curators</a>
+            <a href="schedule.html">Rhythm</a>
+            <a href="pricing.html">Privileges</a>
+            <a href="tools.html">Health Lab</a>
+            <a href="contact.html" class="text-white">Join the Club</a>
+        </div>
+    </div>
+
+    <main class="lg:ml-20">
+        
+        <section class="min-h-[80vh] w-full flex flex-col lg:flex-row border-b border-gray-200 bg-white">
+            <div class="lg:w-1/2 flex flex-col justify-center p-8 lg:p-24 order-2 lg:order-1">
+                <div class="reveal">
+                    <span class="text-protima-gold text-[10px] font-bold uppercase tracking-[0.4em] block mb-6">Immediate Attention</span>
+                    <h1 class="font-serif text-5xl lg:text-7xl text-protima-emerald leading-tight mb-8">
+                        The Signature <br><i class="italic font-normal text-protima-gold">Concierge.</i>
+                    </h1>
+                    <p class="text-gray-500 text-lg leading-relaxed max-w-md">
+                        Our relationship begins before you ever step through the doors. A curated journey requires immediate, attentive communication.
+                    </p>
+                </div>
+            </div>
+            <div class="lg:w-1/2 h-[30vh] lg:h-auto overflow-hidden relative order-1 lg:order-2 bg-protima-alabaster flex items-center justify-center">
+                <i class="fa-solid fa-headset text-[15rem] text-protima-emerald/5 -rotate-12"></i>
+            </div>
+        </section>
+
+        <section class="py-24 px-8 lg:px-24 bg-white border-b border-gray-100">
+            <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-16 reveal">
+                <div class="text-center group">
+                    <div class="w-20 h-20 bg-protima-alabaster rounded-full flex items-center justify-center text-protima-gold text-2xl mx-auto mb-8 group-hover:bg-protima-emerald group-hover:text-white transition-all"><i class="fa-brands fa-whatsapp"></i></div>
+                    <h4 class="font-serif text-2xl text-protima-emerald mb-4 italic">WhatsApp Pulse</h4>
+                    <p class="text-xs font-bold uppercase tracking-widest text-gray-400 mb-4">Immediate Response</p>
+                    <a href="https://wa.me/8801700000000" class="text-sm font-bold text-protima-emerald hover:text-protima-gold transition-colors">Start Conversation</a>
+                </div>
+                <div class="text-center group border-x border-gray-100 px-10">
+                    <div class="w-20 h-20 bg-protima-alabaster rounded-full flex items-center justify-center text-protima-gold text-2xl mx-auto mb-8 group-hover:bg-protima-emerald group-hover:text-white transition-all"><i class="fa-solid fa-phone-volume"></i></div>
+                    <h4 class="font-serif text-2xl text-protima-emerald mb-4 italic">Voice Link</h4>
+                    <p class="text-xs font-bold uppercase tracking-widest text-gray-400 mb-4">Uplink Station (6 AM - 10 PM)</p>
+                    <a href="tel:+8801700000000" class="text-sm font-bold text-protima-emerald hover:text-protima-gold transition-colors">+880 1700 000 000</a>
+                </div>
+                <div class="text-center group">
+                    <div class="w-20 h-20 bg-protima-alabaster rounded-full flex items-center justify-center text-protima-gold text-2xl mx-auto mb-8 group-hover:bg-protima-emerald group-hover:text-white transition-all"><i class="fa-solid fa-envelope-open-text"></i></div>
+                    <h4 class="font-serif text-2xl text-protima-emerald mb-4 italic">Data Concierge</h4>
+                    <p class="text-xs font-bold uppercase tracking-widest text-gray-400 mb-4">General & Corporate</p>
+                    <a href="mailto:hello@protima.club" class="text-sm font-bold text-protima-emerald hover:text-protima-gold transition-colors">hello@protima.club</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-32 px-8 lg:px-24 bg-protima-alabaster">
+            <div class="max-w-7xl mx-auto reveal">
+                <div class="flex flex-col md:flex-row justify-between items-end border-b border-gray-200 pb-6 mb-16">
+                    <h2 class="font-serif text-4xl lg:text-5xl text-protima-emerald italic">The Network Nodes.</h2>
+                    <div class="flex gap-8 overflow-x-auto no-scrollbar w-full md:w-auto mt-8 md:mt-0 font-body text-[10px] font-bold uppercase tracking-[0.3em] text-gray-400">
+                        <button onclick="switchNode('gulshan')" id="btn-gulshan" class="node-btn active pb-1">Gulshan Elite</button>
+                        <button onclick="switchNode('banani')" id="btn-banani" class="node-btn pb-1">Banani Core</button>
+                        <button onclick="switchNode('dhanmondi')" id="btn-dhanmondi" class="node-btn pb-1">Dhanmondi Club</button>
+                    </div>
+                </div>
+
+                <div id="node-gulshan" class="node-panel active">
+                    <div class="grid lg:grid-cols-2 gap-16 items-center">
+                        <div class="rounded-[2.5rem] overflow-hidden shadow-premium h-[500px] border-8 border-white"><img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=1200" class="w-full h-full object-cover"></div>
+                        <div class="bg-white p-12 lg:p-16 rounded-[3rem] border border-gray-100 flex flex-col justify-center">
+                            <span class="text-protima-gold text-[10px] font-bold uppercase tracking-widest block mb-4">The Flagship Sanctuary</span>
+                            <h3 class="font-serif text-4xl text-protima-emerald mb-8 italic">Gulshan Sanctuary</h3>
+                            <p class="text-gray-500 mb-10 leading-relaxed">Level 5, The Glasshouse. Road 45, Gulshan 2, Dhaka 1212.</p>
+                            <div class="space-y-4 font-bold text-[10px] uppercase tracking-widest text-protima-emerald">
+                                <p class="flex items-center gap-4"><i class="fa-solid fa-car-side text-protima-gold"></i> Full Valet Service Included</p>
+                                <p class="flex items-center gap-4"><i class="fa-solid fa-person-praying text-protima-gold"></i> Executive Namaj Suites</p>
+                            </div>
+                            <a href="#" class="mt-12 text-protima-gold font-black border-b border-protima-gold self-start pb-1">View Navigation Path &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="node-banani" class="node-panel">
+                    <div class="grid lg:grid-cols-2 gap-16 items-center">
+                        <div class="rounded-[2.5rem] overflow-hidden shadow-premium h-[500px] border-8 border-white"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=1200" class="w-full h-full object-cover"></div>
+                        <div class="bg-white p-12 lg:p-16 rounded-[3rem] border border-gray-100 flex flex-col justify-center">
+                            <span class="text-protima-gold text-[10px] font-bold uppercase tracking-widest block mb-4">Metabolic Center</span>
+                            <h3 class="font-serif text-4xl text-protima-emerald mb-8 italic">Banani Sanctuary</h3>
+                            <p class="text-gray-500 mb-10 leading-relaxed">Level 2, The Canopy. Road 11, Banani, Dhaka 1213.</p>
+                            <div class="space-y-4 font-bold text-[10px] uppercase tracking-widest text-protima-emerald">
+                                <p class="flex items-center gap-4"><i class="fa-solid fa-leaf text-protima-gold"></i> Outdoor Yoga Terrace</p>
+                                <p class="flex items-center gap-4"><i class="fa-solid fa-mug-hot text-protima-gold"></i> Heritage Tea Lounge</p>
+                            </div>
+                            <a href="#" class="mt-12 text-protima-gold font-black border-b border-protima-gold self-start pb-1">View Navigation Path &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="node-dhanmondi" class="node-panel">
+                    <div class="grid lg:grid-cols-2 gap-16 items-center">
+                        <div class="rounded-[2.5rem] overflow-hidden shadow-premium h-[500px] border-8 border-white"><img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=1200" class="w-full h-full object-cover"></div>
+                        <div class="bg-white p-12 lg:p-16 rounded-[3rem] border border-gray-100 flex flex-col justify-center">
+                            <span class="text-protima-gold text-[10px] font-bold uppercase tracking-widest block mb-4">Heritage Club</span>
+                            <h3 class="font-serif text-4xl text-protima-emerald mb-8 italic">Dhanmondi Heritage</h3>
+                            <p class="text-gray-500 mb-10 leading-relaxed">House 42, Road 27. Dhanmondi, Dhaka 1209.</p>
+                            <div class="space-y-4 font-bold text-[10px] uppercase tracking-widest text-protima-emerald">
+                                <p class="flex items-center gap-4"><i class="fa-solid fa-shield-heart text-protima-gold"></i> Full Stealth Vanguard Wing</p>
+                                <p class="flex items-center gap-4"><i class="fa-solid fa-square-parking text-protima-gold"></i> 2 Levels of Secure Parking</p>
+                            </div>
+                            <a href="#" class="mt-12 text-protima-gold font-black border-b border-protima-gold self-start pb-1">View Navigation Path &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="py-32 px-8 lg:px-24 bg-white border-y border-gray-200">
+            <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 reveal">
+                <div class="border-l-2 border-protima-gold pl-12 py-4">
+                    <h3 class="font-serif text-4xl text-protima-emerald mb-6 italic">The Arrival Protocol.</h3>
+                    <p class="text-gray-500 leading-loose text-sm mb-6">
+                        Dhaka’s rhythm is unpredictable. We recommend arriving 15 minutes before your curated session to allow for the urban transition. Upon arrival, we invite you to sit in our transition lounge and enjoy a complimentary cup of ginger-honey tea.
+                    </p>
+                    <div class="bg-protima-alabaster p-6 rounded-2xl">
+                        <p class="text-[9px] font-bold uppercase tracking-widest text-protima-emerald mb-2">Note on Punctuality</p>
+                        <p class="text-xs text-gray-400 leading-relaxed italic">"Sanctuary doors lock exactly 3 minutes after a discipline begins to preserve the focus of the community. Late entry is not permitted."</p>
+                    </div>
+                </div>
+                <div class="border-l-2 border-protima-emerald pl-12 py-4">
+                    <h3 class="font-serif text-4xl text-protima-emerald mb-6 italic">Corporate Guilds.</h3>
+                    <p class="text-gray-500 leading-loose text-sm mb-10">
+                        Preserve your team’s performance legacy. We offer bespoke wellness contracts for Dhaka's elite firms. Establish tax-efficient group billing and private team movement modules for your executives.
+                    </p>
+                    <a href="mailto:corporate@protima.club" class="px-8 py-3 bg-protima-emerald text-white font-bold uppercase tracking-widest text-[10px] rounded-lg hover:bg-protima-charcoal transition-all">Establish Corporate Link</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="initiation" class="py-32 px-8 lg:px-24 bg-protima-alabaster relative overflow-hidden">
+            <div class="absolute right-0 bottom-0 w-80 h-80 bg-protima-gold/5 rounded-full blur-[120px]"></div>
+            <div class="max-w-4xl mx-auto reveal text-center relative z-10">
+                <h2 class="font-serif text-5xl lg:text-6xl text-protima-emerald mb-12 italic">Initiate Contact.</h2>
+                <form id="contact-form" class="bg-white p-10 lg:p-20 rounded-[4rem] text-left shadow-premium border border-gray-100">
+                    <div class="grid md:grid-cols-2 gap-10 mb-10">
+                        <div><label class="text-[10px] font-black uppercase text-protima-gold block mb-2">Legal Name</label><input type="text" required class="luxury-input"></div>
+                        <div><label class="text-[10px] font-black uppercase text-protima-gold block mb-2">Uplink Number</label><input type="tel" required class="luxury-input"></div>
+                    </div>
+                    <div class="mb-10">
+                        <label class="text-[10px] font-black uppercase text-protima-gold block mb-2">Nature of Inquiry</label>
+                        <select required class="luxury-input cursor-pointer">
+                            <option value="" disabled selected>Select priority</option>
+                            <option>Privilege Membership Tiers</option>
+                            <option>Account Pause (Travel/Ramadan)</option>
+                            <option>Corporate Guild Partnership</option>
+                            <option>Private Curator Curation</option>
+                        </select>
+                    </div>
+                    <div class="mb-12">
+                        <label class="text-[10px] font-black uppercase text-protima-gold block mb-2">Dossier Note</label>
+                        <textarea rows="4" required class="luxury-input resize-none" placeholder="Provide context for our host..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-protima-emerald text-white py-6 rounded-xl font-bold uppercase tracking-widest text-xs hover:bg-protima-charcoal transition-all shadow-xl">Transmit Inquiry</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="py-32 px-8 lg:px-24 bg-white border-b border-gray-200">
+            <div class="max-w-4xl mx-auto reveal">
+                <h3 class="font-serif text-4xl lg:text-5xl text-protima-emerald mb-16 italic text-center">Elite Inquiries.</h3>
+                <div class="space-y-4">
+                    <div class="border-b border-gray-100 pb-4">
+                        <button class="acc-btn w-full py-4 flex justify-between items-center text-left font-serif text-2xl text-protima-emerald italic group" onclick="toggleAcc(0)">
+                            <span>How do I verify senior or student status?</span>
+                            <i class="fa-solid fa-plus text-protima-gold transition-transform group-hover:scale-125"></i>
+                        </button>
+                        <div class="acc-content px-6 text-gray-500 font-medium leading-relaxed text-sm"><p class="pb-8 pt-4">For the Elder Respect Grant (20% off), a National ID verifying age 55+ is required. Students under 24 may present their valid University credentials for a 15% reduction in privileges.</p></div>
+                    </div>
+                    <div class="border-b border-gray-100 pb-4">
+                        <button class="acc-btn w-full py-4 flex justify-between items-center text-left font-serif text-2xl text-protima-emerald italic group" onclick="toggleAcc(1)">
+                            <span>Are guest passes transferable?</span>
+                            <i class="fa-solid fa-plus text-protima-gold transition-transform group-hover:scale-125"></i>
+                        </button>
+                        <div class="acc-content px-6 text-gray-500 font-medium leading-relaxed text-sm"><p class="pb-8 pt-4">No. Guest passes are generated per individual and require a brief clinical orientation before facility access is granted. Our concierge manages all guest itineraries directly.</p></div>
+                    </div>
+                    <div class="border-b border-gray-100 pb-4">
+                        <button class="acc-btn w-full py-4 flex justify-between items-center text-left font-serif text-2xl text-protima-emerald italic group" onclick="toggleAcc(2)">
+                            <span>Can I pause membership during Ramadan?</span>
+                            <i class="fa-solid fa-plus text-protima-gold transition-transform group-hover:scale-125"></i>
+                        </button>
+                        <div class="acc-content px-6 text-gray-500 font-medium leading-relaxed text-sm"><p class="pb-8 pt-4">Yes. All 'Elite Pulse' and 'Hegemon' members possess the Pause Privilege—allowing a freeze of up to 45 days per year, ideal for religious observance or extended travel.</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 px-8 lg:px-24 bg-protima-emerald text-white text-center">
+            <div class="max-w-4xl mx-auto reveal">
+                <i class="fa-solid fa-fingerprint text-4xl text-protima-gold mb-8"></i>
+                <h2 class="font-serif text-4xl lg:text-6xl mb-8 italic">Join the Curators.</h2>
+                <p class="text-white/50 text-lg mb-12 max-w-xl mx-auto leading-relaxed">If you are a certified clinical professional who prioritizes physiological preservation and empathy, we invite you to submit your dossier.</p>
+                <a href="mailto:careers@protima.club" class="text-protima-gold font-bold border-b border-protima-gold pb-1 hover:text-white hover:border-white transition-all">Submit Professional Dossier</a>
+            </div>
+        </section>
+
+        <footer class="bg-protima-charcoal text-white pt-24 pb-12 px-8 lg:px-24">
+            <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-16 mb-20 border-b border-white/10 pb-20">
+                <div class="md:col-span-1">
+                    <h2 class="font-serif text-3xl italic text-protima-gold mb-6 text-white">Protima</h2>
+                    <p class="text-white/40 text-sm font-medium leading-relaxed mb-8">Dhaka's definitive wellness club. Preserving legacies through movement.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 border border-white/10 flex items-center justify-center rounded-full hover:bg-protima-gold transition-all"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 border border-white/10 flex items-center justify-center rounded-full hover:bg-protima-gold transition-all"><i class="fa-brands fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                <div><h4 class="text-xs font-bold uppercase tracking-widest text-protima-gold mb-8">Pulse</h4><ul class="space-y-4 text-sm font-medium text-white/50 uppercase"><li><a href="programs.html">Syllabus</a></li><li><a href="trainers.html">Curators</a></li><li><a href="schedule.html">Rhythm</a></li><li><a href="pricing.html">Privileges</a></li></ul></div>
+                <div><h4 class="text-xs font-bold uppercase tracking-widest text-protima-gold mb-8">Network</h4><ul class="space-y-4 text-sm font-medium text-white/50 uppercase"><li>Gulshan 2</li><li>Banani Core</li><li>Dhanmondi Heritage</li><li>Uttara Oasis</li></ul></div>
+                <div><h4 class="text-xs font-bold uppercase tracking-widest text-protima-gold mb-8">Concierge</h4><p class="text-sm font-medium text-white/50 leading-relaxed">+880 1700 000 000<br>Concierge Link 24/7</p></div>
+            </div>
+            <div class="flex justify-between items-center text-[10px] uppercase tracking-[0.2em] text-white/20 font-bold"><p>&copy; 2026 PROTIMA WELLNESS BD.</p><p>Excellence by Design.</p></div>
+        </footer>
+
+    </main>
+
+    <div id="toast" class="fixed top-10 right-6 bg-white border-l-4 border-protima-gold p-4 rounded shadow-premium transform translate-x-[150%] transition-transform duration-500 z-[110] flex items-center gap-4">
+        <i class="fa-solid fa-paper-plane text-protima-emerald text-xl"></i>
+        <div><p class="font-bold text-protima-emerald uppercase text-xs">Transmission Received</p><p class="text-[10px] font-bold text-gray-400">Host will response within 1 hour.</p></div>
+    </div>
+
+    <script>
+        const cursor = document.getElementById('custom-cursor');
+        document.addEventListener('mousemove', e => { cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px'; });
+
+        const trigger = document.getElementById('mobile-menu-trigger');
+        const close = document.getElementById('close-mobile');
+        const overlay = document.getElementById('mobile-overlay');
+        trigger.addEventListener('click', () => overlay.classList.remove('translate-y-full'));
+        close.addEventListener('click', () => overlay.classList.add('translate-y-full'));
+
+        const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); }); }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        function switchNode(id) {
+            document.querySelectorAll('.node-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.node-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(`node-${id}`).classList.add('active');
+            document.getElementById(`btn-${id}`).classList.add('active');
+        }
+
+        function toggleAcc(idx) {
+            const contents = document.querySelectorAll('.acc-content');
+            const icons = document.querySelectorAll('.acc-btn i');
+            const isOpen = contents[idx].classList.contains('open');
+            contents.forEach(c => c.classList.remove('open'));
+            icons.forEach(i => i.style.transform = 'rotate(0deg)');
+            if(!isOpen) { contents[idx].classList.add('open'); icons[idx].style.transform = 'rotate(45deg)'; }
+        }
+
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button');
+            btn.innerHTML = 'TRANSMITTING...';
+            setTimeout(() => {
+                this.reset();
+                btn.innerText = "Transmit Inquiry";
+                const toast = document.getElementById('toast');
+                toast.classList.remove('translate-x-[150%]');
+                setTimeout(() => toast.classList.add('translate-x-[150%]'), 4000);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
